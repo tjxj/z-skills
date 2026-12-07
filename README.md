@@ -1,10 +1,10 @@
 # z-skills
 
-`z-skills` 是一组可复用的本地 Agent Skills，用来把常见工作流沉淀成稳定能力：网页素材采集、手写字体制作、视频下载、视频学习网页、全景音频生成、文档解析、邮件读取、表格处理、Markdown 转 Word/PDF、诗词与技术文章成书、互动科普网页、证据型资料问答、docx 模板格式刷、手写幻灯片、手写 HTML 动画、会动的解析图、名人人生轨迹长图、夯到拉排行榜，以及文章四格漫画配图
+`z-skills` 是一组可复用的本地 Agent Skills，用来把常见工作流沉淀成稳定能力：网页素材采集、手写字体制作、视频下载、视频学习网页、全景音频生成、文档解析、邮件读取、表格处理、Markdown 转 Word/PDF、诗词与技术文章成书、互动科普网页、证据型资料问答、docx 模板格式刷、手写幻灯片、手写 HTML 动画、会动的解析图、名人人生轨迹长图、夯到拉排行榜、文章四格漫画配图，以及绝不代写初稿的 AI 写作编辑部
 
-这些 Skill 面向中文创作、知识管理和自动化任务，可按需安装到支持 Agent Skills 的环境中。当前共 **23 个 Skill**，另有 [`z-life-hub`](z-life-hub/README.md) 家庭生活管理后台技能组（日记、读书笔记、健康档案、凭证、电脑管理），具体能力、依赖与执行流程以各目录的 `SKILL.md` 为准。
+这些 Skill 面向中文创作、知识管理和自动化任务，可按需安装到支持 Agent Skills 的环境中。当前共 **24 个 Skill**，另有 [`z-life-hub`](z-life-hub/README.md) 家庭生活管理后台技能组（日记、读书笔记、健康档案、凭证、电脑管理），具体能力、依赖与执行流程以各目录的 `SKILL.md` 为准。
 
-[快速安装](#快速安装) · [Skills 一览](#skills-一览) · [「动」悉万物](#动悉万物会动的解析图) · [人生轨迹长图](#人生轨迹长图) · [夯到拉排行榜](#夯到拉排行榜) · [诗词与技术文章成书](#诗词与技术文章成书) · [使用建议](#使用建议)
+[快速安装](#快速安装) · [Skills 一览](#skills-一览) · [AI 写作编辑部](#ai-写作编辑部绝不代写初稿) · [「动」悉万物](#动悉万物会动的解析图) · [人生轨迹长图](#人生轨迹长图) · [夯到拉排行榜](#夯到拉排行榜) · [诗词与技术文章成书](#诗词与技术文章成书) · [使用建议](#使用建议)
 
 ## 快速安装
 
@@ -66,6 +66,17 @@ cp -R z-* "/path/to/your/.agent/skills/"
 | [`z-handwriting-font`](z-handwriting-font/README.md) | 把自己或家人的手写字做成可安装的 OpenType 字体：打印模板拍照自动切字，或从旧信件按抄录切出现有的字 | 手写字体、把字迹做成字体、家人字迹字体、手写体 otf |
 | [`z-life-trajectory`](z-life-trajectory/README.md) | 把任意名人的一生做成可粘进公众号的超长动态 SVG（3:4 分屏、蛇形人生线路图、22 种内容块、50 个动态图标），还能录成 3:4 竖屏视频 | 人生轨迹、人生回顾、生平回顾、名人生平、人物时间线、XX 的一生、人生轨迹视频 |
 | [`z-hang-tierlist`](z-hang-tierlist/README.md) | 给任意主题做「夯 / 顶级 / 人上人 / NPC / 拉完了」梯度榜 PNG：先广泛查资料，按加权维度打分并自动分档，每条锐评有出处；暗金、宣纸两种风格，3:4 到 16:9 多种尺寸，附逐条带链接的评分依据表 | 夯到拉、从夯到拉、夯拉排行榜、梯度榜、tier list、锐评排行、给XX排个榜 |
+| [`z-writing-editor`](z-writing-editor/README.md) | 独立通用的「人类主笔 + AI 编辑」写作工作流：绝不代写初稿，专职思想陪练、骨架顾问、零上下文污染的独立冷酷编辑与局部 5 选 1 磨句，内置 10% 瘦身统计脚本与可插拔风格卡 | z-writing-editor、帮我理清写作思路、当我的写作编辑、审改我的初稿、帮我砍掉10%废话、给文章搭骨架、帮我局部磨句 |
+
+## AI 写作编辑部（绝不代写初稿）
+
+[z-writing-editor](z-writing-editor/README.md) 把大模型放回它最擅长的写作辅助位置：Stage 1 聊透观点（禁止写正文）→ Stage 2 对比 3–4 套经典结构骨架（禁止写正文）→ Stage 3 人类亲手写烂初稿 → Stage 4 拉起零历史上下文的独立子代理冷酷审稿，按斯蒂芬·金 10% 瘦身法则砍废话并支持局部 5 选 1 磨句。完全独立、零外部依赖，自带初稿体检与修订对比脚本，支持挂载个人风格卡。
+
+```bash
+npx skills add tjxj/z-skills --skill z-writing-editor
+python3 z-writing-editor/scripts/draft_stats.py path/to/03-draft.md
+python3 z-writing-editor/scripts/draft_stats.py path/to/03-draft.md --compare path/to/05-revised.md
+```
 
 ## 「动」悉万物：会动的解析图
 
@@ -376,6 +387,12 @@ z-skills/
     references/
     examples/
     docs/
+  z-writing-editor/
+    SKILL.md
+    README.md
+    agents/
+    references/
+    scripts/
   z-life-trajectory/
     SKILL.md
     README.md
