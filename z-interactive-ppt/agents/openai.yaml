@@ -1,0 +1,4 @@
+interface:
+  display_name: "互动式 PPT"
+  short_description: "把任意题材做成能自动演示、能亲手操作、能带走结果的互动式 PPT"
+  default_prompt: "用 $z-interactive-ppt 把我的材料做成一段能自动播放、也能让观众亲手改变结果的互动演示。"

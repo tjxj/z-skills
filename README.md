@@ -1,10 +1,32 @@
 # z-skills
 
-`z-skills` 是一组可复用的本地 Agent Skills，用来把常见工作流沉淀成稳定能力：网页素材采集、手写字体制作、视频下载、视频学习网页、全景音频生成、文档解析、邮件读取、表格处理、Markdown 转 Word/PDF、诗词与技术文章成书、互动科普网页、证据型资料问答、docx 模板格式刷、手写幻灯片、手写 HTML 动画、会动的解析图、名人人生轨迹长图、夯到拉排行榜、文章四格漫画配图，以及绝不代写初稿的 AI 写作编辑部
+`z-skills` 是一组可复用的本地 Agent Skills，用来把常见工作流沉淀成稳定能力：网页素材采集、手写字体制作、视频下载、视频学习网页、全景音频生成、文档解析、邮件读取、表格处理、Markdown 转 Word/PDF、诗词与技术文章成书、互动科普网页、证据型资料问答、docx 模板格式刷、互动式 PPT、手写幻灯片、手写 HTML 动画、会动的解析图、名人人生轨迹长图、夯到拉排行榜、文章四格漫画配图，以及绝不代写初稿的 AI 写作编辑部
 
-这些 Skill 面向中文创作、知识管理和自动化任务，可按需安装到支持 Agent Skills 的环境中。当前共 **24 个 Skill**，另有 [`z-life-hub`](z-life-hub/README.md) 家庭生活管理后台技能组（日记、读书笔记、健康档案、凭证、电脑管理），具体能力、依赖与执行流程以各目录的 `SKILL.md` 为准。
+这些 Skill 面向中文创作、知识管理和自动化任务，可按需安装到支持 Agent Skills 的环境中。当前共 **25 个 Skill**，另有 [`z-life-hub`](z-life-hub/README.md) 家庭生活管理后台技能组（日记、读书笔记、健康档案、凭证、电脑管理），具体能力、依赖与执行流程以各目录的 `SKILL.md` 为准。
 
-[快速安装](#快速安装) · [Skills 一览](#skills-一览) · [AI 写作编辑部](#ai-写作编辑部绝不代写初稿) · [「动」悉万物](#动悉万物会动的解析图) · [人生轨迹长图](#人生轨迹长图) · [夯到拉排行榜](#夯到拉排行榜) · [诗词与技术文章成书](#诗词与技术文章成书) · [使用建议](#使用建议)
+[互动式 PPT](#互动式-ppt) · [快速安装](#快速安装) · [Skills 一览](#skills-一览) · [AI 写作编辑部](#ai-写作编辑部绝不代写初稿) · [「动」悉万物](#动悉万物会动的解析图) · [人生轨迹长图](#人生轨迹长图) · [夯到拉排行榜](#夯到拉排行榜) · [诗词与技术文章成书](#诗词与技术文章成书) · [使用建议](#使用建议)
+
+## 互动式 PPT
+
+**《纸的背面》** 从夜车上孩子的一句「爸爸，月亮为什么总跟着我们走？」开始。你可以拖动小车，看路灯和月亮在窗外怎么走。试着写几个字，再翻开最后那本书。
+
+[![《纸的背面》影片封面，点击下载完整影片](docs/paper-showcase.jpg)](https://github.com/tjxj/z-skills/releases/download/paper-showcase-v1/z-skills-film.mp4)
+
+**[下载互动版 HTML](https://github.com/tjxj/z-skills/releases/download/paper-showcase-v1/z-skills-interactive.html)** · **[下载完整影片 MP4 · 3 分 20 秒](https://github.com/tjxj/z-skills/releases/download/paper-showcase-v1/z-skills-film.mp4)** · **[下载三十个技能 PDF · 32 页](https://github.com/tjxj/z-skills/releases/download/paper-showcase-v1/z-skills-handbook.pdf)**
+
+互动版下载后用电脑浏览器打开，断网也能播放。作品收录了制作时的 24 个独立技能和 6 个家庭生活技能。
+
+### 用自己的题材做一场演示
+
+[`z-interactive-ppt`](z-interactive-ppt/SKILL.md) 把这次创作的方法用到新题材上。讲印刷，让观众亲手对齐色版。讲语文，挪一个问号，看看整句话的意思怎么变。每次重新设计场景和交互，观众的选择会带进后面的画面。
+
+```bash
+npx skills add tjxj/z-skills --skill z-interactive-ppt
+```
+
+> 用 $z-interactive-ppt 讲清楚午高峰为什么总要排队。让观众把一个人从点单调到出餐，最后跟原来的排班比一比。用模拟数据，做成能离线播放的互动演示。
+
+可选的离线打包脚本使用 Python 3.9+ 标准库。自动检查需要 Node.js、Playwright 和 Chromium。详见[制作和检查方法](z-interactive-ppt/references/runtime.md)。
 
 ## 快速安装
 
@@ -55,6 +77,7 @@ cp -R z-* "/path/to/your/.agent/skills/"
 | [`z-md-excel`](z-md-excel/SKILL.md) | 把 Markdown 里的表格提取成 Excel 文件 | Markdown 表格转 Excel、导出 MD 表格 |
 | [`z-excel-editor`](z-excel-editor/SKILL.md) | 读取、编辑、清洗、格式化电子表格文件 | 修改 xlsx、清洗 csv、补公式、做表格 |
 | [`z-xkcd-panda-comic`](z-xkcd-panda-comic/SKILL.md) | 把文章、主题或观点改写成黑白手绘四格熊猫梗图 | 四格漫画、金馆长熊猫表情、金教授熊猫脸、熊猫梗图、文章转四格漫画 |
+| [`z-interactive-ppt`](z-interactive-ppt/SKILL.md) | 把讲稿、数据或任意主题做成可自动放映、可现场操作的离线互动演示，观众的选择影响后续画面 | 互动式 PPT、酷炫的 PPT、沉浸式演示、能接手的发布会 |
 | [`z-wanghong-handwritten-ppt`](z-wanghong-handwritten-ppt/SKILL.md) | 把文章或讲稿做成王虹学术手写风 16:9 单文件 HTML 幻灯片（整页版 + 逐步书写版），导出 PNG / PDF，macOS / Windows 通用 | 王虹PPT风格、王虹手写PPT、Notability学术手写幻灯片、手写网页PPT |
 | [`z-wanghong-handwritten-video`](z-wanghong-handwritten-video/SKILL.md) | 直接驱动王虹手写 PPT 的原 HTML DOM，锁定预览封面字形和原布局，输出无音轨动画 MP4 | 动画版王虹PPT、王虹手写动画、Notability手写视频、手写PPT转MP4 |
 | [`z-grounded-source-qa`](z-grounded-source-qa/SKILL.md) | 对任意本地 Markdown/TXT 资料做多表达式检索、证据型问答、核对和写作 | 只根据这些资料回答、按原文核对、给出出处、从访谈里找依据 |
@@ -349,6 +372,7 @@ npx skills add tjxj/z-skills --skill personal-diary
 z-skills/
   docs/
     index.html
+    paper-showcase.jpg
   z-poetry-book/
     SKILL.md
     README.md
@@ -357,6 +381,12 @@ z-skills/
     examples/
     tests/
     docs/
+  z-interactive-ppt/
+    SKILL.md
+    agents/
+    assets/
+    references/
+    scripts/
   z-wanghong-handwritten-ppt/
     SKILL.md
     templates/
