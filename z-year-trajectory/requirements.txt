@@ -1,0 +1,7 @@
+Pillow>=10.0
+playwright>=1.40
+pandas>=2.0
+xlrd>=2.0      # 读 .xls
+openpyxl>=3.1  # 读 .xlsx
+# after installing playwright: python3 -m playwright install chromium
+# system tool, not pip: ffmpeg  (brew install ffmpeg / apt install ffmpeg)
