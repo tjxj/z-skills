@@ -1,10 +1,10 @@
 # z-skills
 
-`z-skills` 是一组可复用的本地 Agent Skills，用来把常见工作流沉淀成稳定能力：网页素材采集、手写字体制作、视频下载、视频学习网页、全景音频生成、文档解析、邮件读取、表格处理、Markdown 转 Word/PDF、诗词与技术文章成书、互动科普网页、证据型资料问答、docx 模板格式刷、互动式 PPT、手写幻灯片、手写 HTML 动画、会动的解析图、名人人生轨迹长图、夯到拉排行榜、文章四格漫画配图，以及绝不代写初稿的 AI 写作编辑部
+`z-skills` 是一组可复用的本地 Agent Skills，用来把常见工作流沉淀成稳定能力：网页素材采集、手写字体制作、视频下载、视频学习网页、全景音频生成、文档解析、邮件读取、表格处理、Markdown 转 Word/PDF、诗词与技术文章成书、互动科普网页、证据型资料问答、docx 模板格式刷、互动式 PPT、手写幻灯片、手写 HTML 动画、会动的解析图、名人人生轨迹长图、普通人年度轨迹长图、夯到拉排行榜、文章四格漫画配图，以及绝不代写初稿的 AI 写作编辑部
 
-这些 Skill 面向中文创作、知识管理和自动化任务，可按需安装到支持 Agent Skills 的环境中。当前共 **25 个 Skill**，另有 [`z-life-hub`](z-life-hub/README.md) 家庭生活管理后台技能组（日记、读书笔记、健康档案、凭证、电脑管理），具体能力、依赖与执行流程以各目录的 `SKILL.md` 为准。
+这些 Skill 面向中文创作、知识管理和自动化任务，可按需安装到支持 Agent Skills 的环境中。当前共 **26 个 Skill**，另有 [`z-life-hub`](z-life-hub/README.md) 家庭生活管理后台技能组（日记、读书笔记、健康档案、凭证、电脑管理），具体能力、依赖与执行流程以各目录的 `SKILL.md` 为准。
 
-[互动式 PPT](#互动式-ppt) · [快速安装](#快速安装) · [Skills 一览](#skills-一览) · [AI 写作编辑部](#ai-写作编辑部绝不代写初稿) · [「动」悉万物](#动悉万物会动的解析图) · [人生轨迹长图](#人生轨迹长图) · [夯到拉排行榜](#夯到拉排行榜) · [诗词与技术文章成书](#诗词与技术文章成书) · [使用建议](#使用建议)
+[互动式 PPT](#互动式-ppt) · [快速安装](#快速安装) · [Skills 一览](#skills-一览) · [AI 写作编辑部](#ai-写作编辑部绝不代写初稿) · [「动」悉万物](#动悉万物会动的解析图) · [人生轨迹长图](#人生轨迹长图) · [普通人年度轨迹](#普通人年度轨迹) · [夯到拉排行榜](#夯到拉排行榜) · [诗词与技术文章成书](#诗词与技术文章成书) · [使用建议](#使用建议)
 
 ## 互动式 PPT
 
@@ -88,6 +88,7 @@ cp -R z-* "/path/to/your/.agent/skills/"
 | [`z-xiaohongshu-cards`](z-xiaohongshu-cards/README.md) | 小红书 3:4 风格库：13 种可复现的命名风格，文章直接出 1080×1440 PNG，新风格持续沉淀 | 小红书卡片、小红书图文、3:4 图文、小绿书配图、做成卡片、沉淀这个风格 |
 | [`z-handwriting-font`](z-handwriting-font/README.md) | 把自己或家人的手写字做成可安装的 OpenType 字体：打印模板拍照自动切字，或从旧信件按抄录切出现有的字 | 手写字体、把字迹做成字体、家人字迹字体、手写体 otf |
 | [`z-life-trajectory`](z-life-trajectory/README.md) | 把任意名人的一生做成可粘进公众号的超长动态 SVG（3:4 分屏、蛇形人生线路图、22 种内容块、50 个动态图标），还能录成 3:4 竖屏视频 | 人生轨迹、人生回顾、生平回顾、名人生平、人物时间线、XX 的一生、人生轨迹视频 |
+| [`z-year-trajectory`](z-year-trajectory/README.md) | 人生轨迹的普通人版：从 ima 知识库或本地文件夹读出这一年的计划、数据表和文章，排成每个节点都带出处的年度动态长图（3:4 分屏、年度线路图、每月数据、Flag 对照），还能录成 3:4 竖屏视频 | 年度轨迹、普通人年度轨迹、年度复盘长图、年终总结长图、我的 2026、一张图看完我的一年、年度轨迹视频 |
 | [`z-hang-tierlist`](z-hang-tierlist/README.md) | 给任意主题做「夯 / 顶级 / 人上人 / NPC / 拉完了」梯度榜 PNG：先广泛查资料，按加权维度打分并自动分档，每条锐评有出处；暗金、宣纸两种风格，3:4 到 16:9 多种尺寸，附逐条带链接的评分依据表 | 夯到拉、从夯到拉、夯拉排行榜、梯度榜、tier list、锐评排行、给XX排个榜 |
 | [`z-writing-editor`](z-writing-editor/README.md) | 独立通用的「人类主笔 + AI 编辑」写作工作流：绝不代写初稿，专职思想陪练、骨架顾问、零上下文污染的独立冷酷编辑与局部 5 选 1 磨句，内置 10% 瘦身统计脚本与可插拔风格卡 | z-writing-editor、帮我理清写作思路、当我的写作编辑、审改我的初稿、帮我砍掉10%废话、给文章搭骨架、帮我局部磨句 |
 
@@ -127,6 +128,18 @@ npx skills add tjxj/z-skills --skill z-life-trajectory
 python3 z-life-trajectory/scripts/lifeline.py build z-life-trajectory/examples/jensen-huang.json -o jensen.svg --strict
 python3 z-life-trajectory/scripts/record.py z-life-trajectory/examples/jensen-huang.json -o jensen.mp4
 ```
+
+## 普通人年度轨迹
+
+[z-year-trajectory](z-year-trajectory/README.md) 是人生轨迹的普通人版：先从 ima 知识库或本地文件夹里读出这一年的计划、数据表和文章，列成一张每条都带出处的事实表，再排成 3:4 分屏的年度动态长图。封面是年度线路图，往下有每月数据、季度节点、Flag 对照和同一年的行业大事。可以直接粘进公众号，也能录成 1080×1440 的竖屏视频。
+
+```bash
+npx skills add tjxj/z-skills --skill z-year-trajectory
+python3 z-year-trajectory/scripts/make_spec.py z-year-trajectory/templates/facts.example.json --stats z-year-trajectory/templates/stats.example.json -o ahe.json
+python3 z-year-trajectory/scripts/lifeline.py build ahe.json -o ahe.svg
+```
+
+<sub>示例里的人物和数字全部虚构。</sub>
 
 ## 夯到拉排行榜
 
@@ -430,6 +443,12 @@ z-skills/
     references/
     examples/
     docs/
+  z-year-trajectory/
+    SKILL.md
+    README.md
+    scripts/
+    references/
+    templates/
   z-xiaohongshu-cards/
     SKILL.md
     README.md
