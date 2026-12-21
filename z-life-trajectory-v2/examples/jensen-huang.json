@@ -1,0 +1,127 @@
+{
+  "person": "黄仁勋",
+  "theme": "terra",
+  "plugins": ["jensen_art.py"],
+  "forbid": [],
+  "line": {
+    "born": 1963.13, "end": 2026.97, "ongoing": true, "marker": "train",
+    "phases": [
+      {"id": "child", "name": "童年", "code": "童", "to": 1973.0, "color": "#D4A24C", "ink": "#1E2430", "text": "#9A6E1C"},
+      {"id": "study", "name": "求学", "code": "学", "to": 1984.4, "color": "#2C6E6A"},
+      {"id": "eng", "name": "工程师", "code": "工", "to": 1993.26, "color": "#3E5C8A"},
+      {"id": "ceo", "name": "CEO", "code": "CEO", "to": 2026.97, "color": "#C65D3B", "width": 16}
+    ],
+    "stops": [
+      {"at": 1963.13, "year": "1963", "label": "出生", "kind": "start"},
+      {"at": 1973.0, "year": "1973", "label": "赴美"},
+      {"at": 1984.4, "year": "1984", "label": "大学毕业"},
+      {"at": 1993.26, "year": "1993", "label": "创立英伟达", "kind": "major"},
+      {"at": 1997.3, "year": "1997", "label": "险些破产"},
+      {"at": 1999.7, "year": "1999", "label": "GPU 问世"},
+      {"at": 2006.9, "year": "2006", "label": "CUDA", "kind": "major"},
+      {"at": 2012.8, "year": "2012", "label": "AlexNet"},
+      {"at": 2016.6, "year": "2016", "label": "DGX-1"},
+      {"at": 2022.9, "year": "2022", "label": "ChatGPT", "kind": "major"},
+      {"at": 2023.4, "year": "2023", "label": "1 万亿"},
+      {"at": 2024.5, "year": "2024", "label": "全球第一"},
+      {"at": 2025.8, "year": "2025", "label": "5 万亿"},
+      {"at": 2026.87, "year": "2026.11.12", "label": "辞职", "gap_after": true},
+      {"at": 2026.97, "year": "2026.11.23", "label": "复职", "kind": "now"}
+    ]
+  },
+  "cover": {
+    "news": {"date": "2026.11.23", "text": "董事会全票通过，黄仁勋复职 CEO"},
+    "name": "黄仁勋", "subtitle": "的人生轨迹",
+    "count": {"kicker": "执掌英伟达", "from": 1993.26, "to": 2026.97, "unit": "年"},
+    "route": ["台南", "曼谷", "肯塔基", "俄勒冈", "硅谷"]
+  },
+  "screens": [
+    {"type": "chapter", "phase": "child", "lines": ["台南出生，曼谷长大", "九岁那年离开父母"]},
+    {"at": 1968.2, "era": "1963—1973", "title": "每天十个单词", "blocks": [
+      {"type": "dictionary"},
+      {"type": "stop", "year": "1963.02.17", "title": "出生，幼年在台南", "lines": ["父亲是炼油厂的化学工程师，母亲是老师", "她每天从字典里随机挑 10 个英文单词，教兄弟俩"]},
+      {"type": "stop", "year": "1968", "title": "跟着父亲的工作搬到曼谷"}
+    ]},
+    {"type": "chapter", "phase": "study", "lines": ["从肯塔基的寄宿学校", "一路读到俄勒冈的大学"]},
+    {"at": 1973.0, "phase": "study", "era": "1973", "title": "九岁，飞去美国", "blocks": [
+      {"type": "voyage", "height": 432, "from": {"name": "曼谷", "sub": "父母留在这里", "prop": "palm"}, "to": {"name": "塔科马", "sub": "叔叔在这里", "prop": "pine", "mountain": true}, "note": "和哥哥两个人"},
+      {"type": "stop", "year": "1973", "title": "兄弟俩去投奔叔叔", "lines": ["父母几乎卖掉全部家当，凑出学费", "两年后，一家人才在俄勒冈团聚"]}
+    ]},
+    {"at": 1974.0, "era": "1973—1975", "title": "误入问题少年学校", "blocks": [
+      {"type": "dorm"},
+      {"type": "stop", "year": "肯塔基 · Oneida", "title": "叔叔以为是名校", "lines": ["其实专收问题少年，他年纪最小，每天打扫厕所"]},
+      {"type": "stop", "year": "2002", "title": "他说那是一生里记得最清楚的日子"}
+    ]},
+    {"at": 1978.5, "era": "1975—1978", "title": "跳级、编程、打球", "blocks": [
+      {"type": "snake", "year": "1977", "title": ["用 BASIC", "写贪吃蛇"], "lines": ["学校刚买来 Apple II", "他 14 岁"]},
+      {"type": "pingpong"},
+      {"type": "stop", "year": "1978", "title": "全美公开赛，青少年双打第三", "lines": ["在 Aloha 高中，他连跳了两级"], "gap": 18}
+    ]},
+    {"at": 1984.38, "era": "1978—1984", "title": "一边洗碗一边读书", "blocks": [
+      {"type": "dishes"},
+      {"type": "stop", "year": "1978—1983", "title": "人生第一份工作", "lines": ["先洗碗、收桌，后来当上服务员"]},
+      {"type": "stop", "year": "1984", "title": "俄勒冈州立大学，最高荣誉毕业", "lines": ["实验课搭档 Lori Mills，后来成了他的妻子"]}
+    ]},
+    {"type": "chapter", "phase": "eng", "lines": ["白天画芯片，晚上读硕士", "认识了后来的两位合伙人"]},
+    {"at": 1989.5, "era": "1984—1992", "title": "遇见两位合伙人", "blocks": [
+      {"type": "gx_board", "people": [{"name": "Chris", "org": "Sun"}, {"name": "黄仁勋", "org": "LSI Logic"}, {"name": "Curtis", "org": "Sun"}], "chip": "GX", "chip_sub": "图形引擎"},
+      {"type": "stop", "year": "1984", "title": "先进 AMD，设计微处理器", "lines": ["第二年转去 LSI Logic，客户里有 Sun"]},
+      {"type": "stop", "year": "1989", "title": "三个人一起做出 GX", "lines": ["1992 年，他拿到斯坦福电子工程硕士"]}
+    ]},
+    {"type": "custom", "draw": "diner", "at": 1993.2, "era": "1992—1993", "title": "在 Denny's 卡座里创业", "data": {
+      "where": ["1992", "圣何塞"], "sign": "Denny's", "why": "咖啡便宜，比家里安静",
+      "people": [{"name": "黄仁勋", "color": "#3E5C8A"}, {"name": "Chris", "color": "#7D8F47"}, {"name": "Curtis", "color": "#8C5E86"}],
+      "share": "$200", "total": "$600",
+      "stop": {"date": "1993.02.17", "text": "30 岁生日，正式加入"},
+      "change": {"date": "1993.04.05", "badge": "换乘 CEO 线", "title": "英伟达成立", "text": "三人各出 200 美元，三条线从这里并成一条"}}},
+    {"type": "chapter", "phase": "ceo", "lines": ["600 美元起步", "同一个位子，坐了 33 年"]},
+    {"at": 1995.9, "era": "1995—1996", "title": "第一款芯片就押错了", "blocks": [
+      {"type": "square_peg", "left": "NV1 用四边形", "right": "别家用三角形", "slot": "微软 Direct3D 只收三角形"},
+      {"type": "stop", "year": "1996", "title": "世嘉换了供应商，仍付 500 万美元", "lines": ["社长入交昭一郎登门告知，这笔钱让公司多活半年"]},
+      {"type": "stop", "year": "1996", "title": "裁员，100 人剩 40 人", "lines": ["剩下的钱，全押在下一款芯片上"]}
+    ]},
+    {"dark": true, "at": 1997.65, "era": "1997", "title": "离破产只有 30 天", "blocks": [
+      {"type": "calendar", "total": 30, "cols": 6, "cell_h": 62, "size": 30, "label": "账上的钱，只够再发一个月工资", "last": true},
+      {"type": "stop", "year": "1997.08", "title": "RIVA 128 救了公司", "kind": "major", "lines": ["这句「只剩 30 天」", "他在员工大会上讲了很多年"], "side": {"num": "100", "unit": "万片", "label": "4 个月卖出"}}
+    ]},
+    {"at": 1999.7, "era": "1999", "title": "第一块 GPU", "blocks": [
+      {"type": "gpu_chip", "caption": "第一款以 GPU 之名发布的芯片"},
+      {"type": "stop", "year": "1999.01.22", "title": "纳斯达克上市"},
+      {"type": "dots", "total": 70, "keep": 2, "cols": 18, "label": "约 70 家图形芯片公司，最后剩两家", "names": ["英伟达", "ATI"], "keep_at": [22, 48]}
+    ]},
+    {"at": 2006.9, "era": "2004—2007", "title": "让显卡学会计算", "blocks": [
+      {"type": "cpu_gpu"},
+      {"type": "stop", "year": "2004", "title": "请来斯坦福博士生 Ian Buck", "lines": ["他写的 Brook，能让 GPU 做通用计算"]},
+      {"type": "stop", "year": "2006.11", "title": "推出 CUDA", "kind": "major", "lines": ["前后投入超过 10 亿美元"], "side": {"num": "500", "unit": "万", "label": "2024 年的开发者"}}
+    ]},
+    {"at": 2012.8, "era": "2012—2016", "title": "AI 从两块游戏显卡开始", "blocks": [
+      {"type": "alexnet"},
+      {"type": "hbars", "title": "2012 年 ImageNet，认错的比例", "focus": 1, "items": [{"label": "第二名", "value": 26.2, "text": "26.2%"}, {"label": "AlexNet，用英伟达显卡训练", "value": 15.3, "text": "15.3%"}]},
+      {"type": "stop", "year": "2016.08", "title": "第一台 DGX-1，送给 OpenAI", "lines": ["六天的计算，缩到两小时"]}
+    ]},
+    {"dark": true, "at": 2025.83, "era": "2022—2025", "title": "29 个月，1 到 5 万亿", "blocks": [
+      {"type": "stop", "year": "2022.11", "title": "ChatGPT 上线", "lines": ["算力开始供不应求"]},
+      {"type": "bars", "title": "英伟达市值，美元", "height": 268, "items": [
+        {"label": "23.05", "value": 1, "text": "1 万亿"}, {"label": "24.03", "value": 2, "text": "2 万亿"}, {"label": "24.06", "value": 3, "text": "3 万亿"},
+        {"label": "25.07", "value": 4, "text": "4 万亿"}, {"label": "25.10", "value": 5, "text": "5 万亿"}]},
+      {"type": "stop", "year": "2025.01", "title": "DeepSeek 冲击，单日少了 6000 亿"}
+    ]},
+    {"at": 2026.35, "era": "2026", "title": "荣誉在这一年到顶", "blocks": [
+      {"type": "jacket", "price": "96 万美元"},
+      {"type": "stop", "year": "2026", "title": "一件皮夹克拍出 96 万美元", "lines": ["同一年，他成为第 106 位 IEEE 荣誉勋章得主"]},
+      {"type": "bars", "title": "英伟达每个财年的营收，亿美元", "height": 126, "items": [
+        {"label": "2023", "value": 269, "text": "269"}, {"label": "2024", "value": 609, "text": "609"}, {"label": "2025", "value": 1300, "text": "1300"}, {"label": "2026", "value": 2150, "text": "2150"}]}
+    ]},
+    {"type": "custom", "draw": "suspended", "dark": true, "at": 2026.9, "era": "2026.10—11", "title": "停运 11 天", "data": {
+      "before": [{"year": "10.29", "title": "《纽约时报》开始连续报道"}, {"year": "11.08", "title": "书面致歉，董事会启动独立调查"}],
+      "stop": {"year": "11.12", "title": "辞去总裁、CEO 和董事"},
+      "closed": "线路停运",
+      "go": {"year": "11.23", "badge": "恢复运营", "title": "董事会全票恢复全部职务", "lines": ["当天股价涨 31%，调查继续进行"]}}},
+    {"type": "final", "at": 2026.97, "era": "2026.11.23", "title": "列车还在往前开", "stamp": "在途",
+      "stop": {"title": "回到总裁、CEO 和董事的位子", "text": "首位董事长哈维·琼斯留任，独立调查继续"},
+      "ticket": {"name": "人生车票", "no": "NO.19630217", "from": {"place": "台南", "date": "1963.02.17"}, "to": {"place": "硅谷", "date": "2026.12 在途"}, "via": ["曼谷", "肯塔基", "俄勒冈"],
+        "marks": [0, 1, 3, 6, 9, 12, 14], "short": {"3": "创立英伟达", "12": "5 万亿"},
+        "stats": [{"num": "63", "unit": "年", "label": "已行驶"}, {"num": "33", "unit": "年", "label": "执掌英伟达"}, {"num": "$600", "label": "三人凑的本钱"}, {"num": "11", "unit": "天", "label": "中途停运"}]},
+      "next": "独立调查的结论", "sources": "资料：英伟达公告、维基百科、《纽约时报》《财富》等，截至 2026.12"}
+  ]
+}

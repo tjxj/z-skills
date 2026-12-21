@@ -1,0 +1,4 @@
+Pillow>=10.0
+playwright>=1.40
+# 装完再执行：python3 -m playwright install chromium
+# 录视频还要 ffmpeg，它是系统工具：brew install ffmpeg / apt install ffmpeg
