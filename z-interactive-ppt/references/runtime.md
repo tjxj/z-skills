@@ -4,28 +4,40 @@
 
 ## 一份源稿
 
-在可写的项目目录新建 UTF-8 HTML。在主脚本前独占一行写 `<!-- z-stage -->`，打包后它会被替换成普通内联脚本。声明语言、字符集、视口和标题，先创建场景对象及控件，再启动时钟。以下只是接线示意，场景名称、时间和控件都随项目设计。
+在可写的项目目录新建 UTF-8 HTML。在主脚本前独占一行写 `<!-- z-stage -->`，打包后它会被替换成普通内联脚本。声明语言、字符集、视口和标题，先创建场景对象及控件，再启动时钟。播放时钟只管时间和选择，幕名不需要对应一组互相隐藏的整页容器。
+
+下面只演示怎样把同一对象带过换场。假设已有一张 SVG 印样，`#sample` 同时包含底色和红版 `#ink`，`#standard` 是右侧标准样张，`#register` 是画面里的套准标记，`#nudge` 是把红版向右推的手柄。后两者用可聚焦的按钮。实际作品自己设计主角和构图，别重复套用印刷题材。
 
 ```html
 <!-- z-stage -->
 <script>
-const show = createShow({
-  scenes: [{ id: "compare", seconds: 8 }, { id: "result", seconds: 5 }],
+const sample = document.querySelector('#sample')
+const ink = document.querySelector('#ink')
+const standard = document.querySelector('#standard')
+const show = window.show = createShow({
+  scenes: [{ id: "align", seconds: 8 }, { id: "result", seconds: 5 }],
   initial: { offset: null },
   draw(frame) {
-    const { id, p, values, reduced } = frame
-    const demo = id === "compare" ? 12 * (1 - p) : 0
+    const { time, values, reduced } = frame
+    const ramp = (a,b) => {
+      const p = Math.max(0, Math.min(1, (time-a)/(b-a)))
+      return reduced ? Number(p >= .5) : p*p*(3-2*p)
+    }
+    const demo = 18 - 12*ramp(1,5)
     const offset = values.offset ?? demo
-    // 用同一个 offset 绘制操作对象和后续对比，保留零值。
-    paint(id, offset, reduced)
-    updateControls(frame)
+    // 红版相对底色移动。镜头退开时，整张印样一起缩小。
+    ink.setAttribute('transform', 'translate(' + offset + ' 0)')
+    const pull = ramp(7,9)
+    sample.setAttribute('transform', 'translate(0 ' + 120*pull + ') scale(' + (1-.53*pull) + ')')
+    standard.setAttribute('opacity', ramp(8.4,9.5))
   }
 })
-playButton.onclick = () => show.read().playing ? show.pause() : show.play()
-slider.oninput = () => show.set({ offset: slider.valueAsNumber })
-window.show = show
+document.querySelector('#register').onclick = () => show.set({offset: 0})
+document.querySelector('#nudge').onclick = () => show.set({offset: 18})
 </script>
 ```
+
+上例把 7 至 9 秒的动作放在第 8 秒的幕界两侧。即使直接跳到 8 秒，印样也在运动的中途。用同一张图或同一组三维物体连续绘制，避免在幕界重建对象。补上适合现场的播放、暂停、前后和重置操作，按题材加入直接拖动等操作。
 
 - `draw` 在创建时就调用一次。此时不要访问还没赋值的 `show`，也不要在绘图函数里再次调用 `set`。按传入的当前时间直接画，不依赖上一帧。需要回放的随机细节用固定种子。
 - `read()` 和 `draw` 的参数相同。含当前幕的 `id`、从 0 起的 `index`、秒数 `seconds`、幕内秒 `t`、幕内进度 `p`（0 到 1）、全局秒 `time`、总秒数 `duration`、`playing`、`ended`、`reduced` 和本次选择的副本 `values`。减少动态效果时收起旋转、闪烁和大幅推拉，保留关键信息。
@@ -56,3 +68,20 @@ node "$SKILL/scripts/check.cjs" output/show.html checks
 ```
 
 检查工具从当前工作目录、脚本位置或 NODE_PATH 解析 Playwright。它在禁止联网的浏览器中打开作品，生成桌面和手机截图。使用了 `window.show` 时还会检查每幕定位、播放、暂停、首尾和重置。仅对可信的本地作品运行。
+
+## 双路径检查
+
+使用配套时钟时，为作品写一个临时 JSON 文件，指定同一时刻可以亲手做出的两种选择。以本页印样为例，两次分别点套准标记和推版手柄。核对退镜中途和最终印样。换题材时，换成自己作品中实际可见的目标和时间。测试文件不放进成品。
+
+```json
+{"at": 3, "a": ["#register"], "b": ["#nudge"], "later": [8, 11]}
+```
+
+```bash
+node "$SKILL/scripts/check.cjs" output/show.html checks/round2 --compare paths.json
+```
+
+- `at` 和 `later` 用全片秒数。后者按时间递增，选两条路径预期应有差异的位置。若有意延迟揭晓，以实际揭晓时刻为准。`a` 和 `b` 按顺序列出 Playwright 选择器。可用一个空数组代表不操作。每条路径先重置和定位，再用鼠标或触屏实际点击，随后直接跳到后续时刻。脚本不代替现场从操作点继续播放、拖动和返回的测试。
+- 开新目录看本轮的 `desktop-overview*.jpg` 和 `phone-overview*.jpg`。逐行看每幕开头、中段和切换前，跨行看画面怎样接上。多幕密集使用带边框的面板或大量小字时会提示复查。这个估计只覆盖普通网页元素，图像、画布和 SVG 的可读性要亲眼判断。
+- 逐行看 `desktop-choices*.jpg` 和 `phone-choices*.jpg`。同一行的两个画面分别来自 A、B。若所有指定后续截图完全相同，工具会报错。若结果只差游标、动画噪声或一行回顾，即使脚本没有报错也要返工。差异可以很小，例如一个标点，但必须能说明它怎样改变了内容。
+- 自定义播放器、纯拖动或其他输入，用实际操作留同样的对照图。没有检查工具时也做这一步。别为通过检查强行更换播放器或在作品上添加无关按钮。
