@@ -15,6 +15,11 @@ AGES = ['18 岁以下', '18—22 岁', '23—27 岁', '28—32 岁', '33—37 �
 VERDICTS = ['坐进了驾驶室', '和他同一节车厢', '中途换乘', '自己开了一条线']
 
 
+def ta(c, s):
+    """引擎自带的句子按人物换人称，spec 顶层的 pronoun 决定用「他」还是「她」。"""
+    return s.replace('他', c.ta)
+
+
 def grab(c, fn, *a, **kw):
     """让直接往画布上画的函数改成返回字符串。"""
     k = len(c.buf)
@@ -243,7 +248,7 @@ def cover(c, y0, spec):
     c.add(c.text(W / 2 + 32, Y(904), d.get('how', '看到黄色就点一下'), 25, T['GRAY'], 700, anchor='middle'))
     S.spine(c, Y(926), Y(1000), line['phases'][0]['color'])
     c.add(rect(SPINE - 24, Y(920), 48, 12, T['INK'], 3))
-    c.over.append(button(c, (TX + RX) / 2, Y(952), RX - TX, d.get('button', '检票上车，陪他走一遍'), h=70, size=34))
+    c.over.append(button(c, (TX + RX) / 2, Y(952), RX - TX, d.get('button', ta(c, '检票上车，陪他走一遍')), h=70, size=34))
     static = lambda tl, up, core: run.wrap(lines + dots + veils + core)  # noqa: E731
     rule = lambda tl, up, core: ruler.wrap(scale + core)  # noqa: E731
     c.over.append(again(tl, [static, *riding, rule, counter, *ticket], hot(24, Y(400), 702, 596, 'cover')))
@@ -257,7 +262,7 @@ def ages(c, y0, scr):
     S.spine(c, y0, y0 + SH, p['color'], p.get('width', 10))
     c.add(circ(SPINE, Y(98), 16, T['INK']), circ(SPINE, Y(98), 6.5, T['ACCENT_L']))
     c.add(c.text(TX - 4, Y(122), scr.get('title', '你今年多大？'), 72, T['INK'], 900))
-    c.add(c.text(TX, Y(172), scr.get('sub', '点一下你的年龄，看看他在你这个岁数'), 27, T['GRAY'], 700))
+    c.add(c.text(TX, Y(172), scr.get('sub', ta(c, '点一下你的年龄，看看他在你这个岁数')), 27, T['GRAY'], 700))
     cells = scr['cells']
     if len(cells) != 8:
         raise SystemExit('ages 要正好 8 张牌')
@@ -351,7 +356,7 @@ def fork(c, y0, scr):
     tl, he, nx = ClickTL(1.9), scr['he'], scr['_next']
     btn = Y(by + 310)
     prompt = (button(c, bxs[0] + bw / 2, btn, 216, '选这班', 58, 28) + button(c, bxs[1] + bw / 2, btn, 216, '选这班', 58, 28, breathe=False)
-              + c.text(W / 2 + 35, Y(850), scr.get('hint', '点一块站牌，替他选一次'), 30, ink, 900, anchor='middle')
+              + c.text(W / 2 + 35, Y(850), scr.get('hint', ta(c, '点一块站牌，替他选一次')), 30, ink, 900, anchor='middle')
               + grab(c, S.led, Y(LED_Y), '选好再往下走', '请选站台', arrows=False))
     go = grab(c, S.led, Y(LED_Y), nx[1], nx[0], arrows=False)
     opts = []
@@ -362,12 +367,12 @@ def fork(c, y0, scr):
         mine = (rect(ox - 2, Y(by - 2), bw + 4, bh + 4, color, 15, op=0.66) + rect(x, Y(by), bw, bh, 'none', 14, stroke=TAP, sw=11)
                 + rect(x + 30, btn - 27, bw - 60, 54, INK, 27) + c.text(x + bw / 2, btn + 10, '你上了这班', 28, TAP, 900, anchor='middle') + go)
         hx, hy = bxs[he] + bw - 46, Y(by + 62)
-        title = scr.get('same', '你和他上了同一班') if same else scr.get('diff', '你走了另一条路')
+        title = scr.get('same', ta(c, '你和他上了同一班')) if same else scr.get('diff', '你走了另一条路')
         fact = scr['fact'][1 - same] if isinstance(scr['fact'][0], list) else scr['fact']
         said = c.text(TX, Y(828), title, 36, ink, 900) + ''.join(c.text(TX, Y(864 + 34 * j), s, c.fit(s, 26, 700, RX - TX, lo=23), ink, 700) for j, s in enumerate(fact[:2]))
         opts.append((hot(x, Y(by), bw, bh, f'fork{k}-{i}'), [
             now(mine), draw(0, 0.45, ln, path(d, INK, 19, dash=dash) + path(d, TAP, 11, dash=dash) + circ(SPINE, Y(386), 13, TAP, stroke=INK, sw=5)),
-            pop(0.5, hx, hy, circ(hx, hy, 49, '#FFFFFF') + seal(c, hx, hy, '他选的', 47)), fade(0.85, said), fade(1.1, mark_fork(c, k, same, o.get('mark', o['text'])))]))
+            pop(0.5, hx, hy, circ(hx, hy, 49, '#FFFFFF') + seal(c, hx, hy, ta(c, '他选的'), 47)), fade(0.85, said), fade(1.1, mark_fork(c, k, same, o.get('mark', o['text'])))]))
     c.over.append(once(tl, prompt, opts))
 
 
@@ -400,7 +405,7 @@ def blk_guess(c, top, b):
     k = len(b['options'])
     gap, bh = 16, 96
     bw = (w - gap * (k - 1)) / k
-    tl, right = ClickTL(2.4), b['answer']
+    tl, right, says = ClickTL(2.4), b['answer'], b.get('say') or []
     prompt, opts = '', []
     res, ry = b['result'], y + bh + 20
     # 说明够短就排在大数字右边，放不下才另起一行
@@ -412,7 +417,7 @@ def blk_guess(c, top, b):
         x = x0 + i * (bw + gap)
         c.add(rect(x, y, bw, bh, T['CARD2'], 16, stroke=T['RULE2'], sw=3), c.text(x + bw / 2, y + 60, s, c.fit(s, 34, 900, bw - 20), T['INK'], 900, anchor='middle'))
         prompt += rect(x, y + 6, bw, bh, TAP_D, 16) + rect(x, y, bw, bh, TAP, 16, stroke=TAP_INK, sw=3.5) + c.text(x + bw / 2, y + 60, s, c.fit(s, 34, 900, bw - 20), TAP_INK, 900, anchor='middle')
-        say = ('猜对了' if i == right else (b.get('say') or ['猜低了', '猜低了', '猜高了'])[i])
+        say = '猜对了' if i == right else says[i] if i < len(says) else '没猜中'
         rx = x0 + right * (bw + gap)
         pick = rect(x, y, bw, bh, 'none', 16, stroke=TAP, sw=10) + rect(x + bw / 2 - 48, y - 20, 96, 36, TAP_INK, 18) + c.text(x + bw / 2, y + 6, '你猜的', 23, TAP, 900, anchor='middle')
         out = (c.text(x0, ry + 62, res['num'], nf, c.acc, 900)
@@ -445,8 +450,8 @@ def yours(c, y0, scr):
     for k, f in enumerate(rows):
         y = Y(ROW0 + ROW * k)
         c.add(circ(SPINE, y, 13, '#FFFFFF', stroke=T['GHOST'], sw=4))
-        age = f.get('age', years_between(c.line['born'], f['at']))
-        c.add(c.text(TX, y - 9, f'{int(f["at"])} · 他 {age} 岁', 21, GRAY, 700), c.text(TX, y + 22, f['short'], c.fit(f['short'], 29, 900, 326), INK, 900))
+        age, name = f.get('age', years_between(c.line['born'], f['at'])), f.get('short', f['title'])
+        c.add(c.text(TX, y - 9, f'{int(f["at"])} · {c.ta} {age} 岁', 21, GRAY, 700), c.text(TX, y + 22, name, c.fit(name, 29, 900, 326), INK, 900))
         c.add(rect(462, y - 24, 234, 48, 'none', 24, stroke=T['GHOST'], sw=2.5, dash='7 6'), c.text(579, y + 9, '还没选', 24, T['GRAY3'], 700, anchor='middle'))
     y = b + 24
     c.add(path(f'M50,{n(y - 14)} H700', T['RULE2'], 2.5, dash='7 7'))
@@ -460,11 +465,13 @@ def yours(c, y0, scr):
     if len(g['seals']) > 14:
         c.warn(f'车票上最多放 14 枚章，现在有 {len(g["seals"])} 枚')
     span = lambda a, b: f'{a} 盏' if a == b else f'{a}—{b} 盏'  # noqa: E731
-    for i, (m, s) in enumerate(zip((f'{k} 盏', span(low + 1, k - 1), span(1, low), '0 盏'), scr.get('verdicts', VERDICTS))):
+    v = scr.get('verdicts') or [ta(c, s) for s in VERDICTS]
+    tiers = [(k, k, v[0]), (low + 1, k - 1, v[1]), (1, low, v[2])]
+    for i, (lo, hi, s) in enumerate([t for t in tiers if 0 < t[0] <= t[1]] + [(0, 0, v[3])]):
         x, vy = (56, 380)[i % 2], Y(833) + 33 * (i // 2)
-        c.add(circ(x + 9, vy - 8, 8, TAP if i < 3 else '#FFFFFF', stroke=INK, sw=2.5), c.text(x + 28, vy, m, 23, INK, 900), c.text(x + 116, vy, s, 24, GRAY, 700))
+        c.add(circ(x + 9, vy - 8, 8, TAP if hi else '#FFFFFF', stroke=INK, sw=2.5), c.text(x + 28, vy, span(lo, hi), 23, INK, 900), c.text(x + 116, vy, s, 24, GRAY, 700))
     c.add(c.text(W / 2, Y(930), scr['closing'], c.fit(scr['closing'], 36, 900, 680), INK, 900, anchor='middle'))
-    c.add(c.text(W / 2, Y(972), scr.get('share', '截图发给朋友，看看谁和他同路更多'), 25, GRAY, 700, anchor='middle'))
+    c.add(c.text(W / 2, Y(972), scr.get('share', ta(c, '截图发给朋友，看看谁和他同路更多')), 25, GRAY, 700, anchor='middle'))
 
 
 SCREENS = {'ages': ages, 'fork': fork, 'yours': yours}

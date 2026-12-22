@@ -73,6 +73,7 @@
 | 字段 | 说明 |
 |---|---|
 | `person` | 人物名，只做记录 |
+| `pronoun` | 引擎自带句子里的人称，默认「他」，女性写「她」 |
 | `theme` | `terra`（默认）/ `ledger` / `indigo` / `jade` / `crimson` |
 | `colors` | 覆盖主题颜色，如 `{"ACCENT": "#B5452F"}`，键名见 `scripts/core.py` 的 `THEMES` |
 | `plugins` | 插画 .py 文件，路径相对 spec 所在目录 |
@@ -142,7 +143,7 @@
 | `options` | 正好两项 `{icon, text, sub, mark}`：图标名、选项（5 字以内）、一行小字、车票上记的短名（4 字以内） |
 | `he` | 他当年选的是第几个，`0` 或 `1` |
 | `fact` | 揭晓的两行；同路和岔开想说不同的话，写成 `[[同路两行], [岔开两行]]` |
-| `short` | 车票上这一行的名字，8 字以内，写他做了什么 |
+| `short` | 车票上这一行的名字，8 字以内，写他做了什么；不写就用 `title` |
 | `same` / `diff` | 默认「你和他上了同一班」「你走了另一条路」 |
 | `hint` / `age` | 改提示语；手动指定年龄 |
 
@@ -197,7 +198,7 @@
 | `bars` | 竖柱 | `items[{label,value,text,note,color}]`、`title`、`sub`、`height` |
 | `hbars` | 横条对比 | `items[{label,value,text,color}]`、`title`、`max`、`focus` |
 | `magnitude` | 数量级阶梯，每格 10 倍 | `items[{label,value,text}]`、`title`、`min`、`max`、`note` |
-| `guess` | 猜一猜，三选一，能点 | `ask`（1~2 行）、`options`（3 个）、`answer`（第几个对，从 0 数）、`say`（每个选项的判词）、`result{num, lines}`（`num` 带单位，会占一整行时说明自动换行）、`seal`；可选 `field{n, keep, cols, pitch}`：上面一片圆点，猜完灭到只剩 `keep` 颗；`hint` |
+| `guess` | 猜一猜，三选一，能点 | `ask`（1~2 行）、`options`（3 个）、`answer`（第几个对，从 0 数）、`say`（每个选项的判词，如「猜高了」；不写就统一用「没猜中」）、`result{num, lines}`（`num` 带单位，会占一整行时说明自动换行）、`seal`；可选 `field{n, keep, cols, pitch}`：上面一片圆点，猜完灭到只剩 `keep` 颗；`hint` |
 | `curve` | 走势 | `points[[x,y]]`、`marks[{i,text,dy,color}]`、`title`、`height`、`log`、`min`、`max` |
 | `people` | 几个人并排 | `items[{name,look}]`，`look` 可选 east / curl / suit / boy / old / woman |
 | `voyage` | 航线 | `from{name,sub,prop}`、`to{…}`、`note`、`vehicle`（`ship` 坐船）、`night`；`prop` 可选 palm / pine / tree，`"mountain": true` 加一座山 |

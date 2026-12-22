@@ -6,8 +6,10 @@
     python3 tapcheck.py out.svg --play cover,age-3,fork0-0 -o 截图/   # 按顺序点，每点一下截一张
 
 每个位置都重新打开页面再点，所以几选一的每个选项都能点到；叠在同一个位置的几层（比如五个盘子）会接着点完。
+有问题的热区会把点之前、点之后两张截图存进 -o 目录。
 """
 import argparse
+import io
 import os
 import re
 import sys
@@ -46,37 +48,44 @@ def tap(pg, x, y):
     pg.touchscreen.tap(x * s, y * s - pg.evaluate('window.scrollY'))
 
 
-def shot(pg, y, path):
+def shot(pg, y, path=None):
+    """截下 y 所在的那一屏，给了 path 就顺便存盘。"""
     s, i = VW / 750, int(y // 1000)
     pg.evaluate(f'window.scrollTo(0,{i * 1000 * s})')
     pg.wait_for_timeout(60)
-    pg.screenshot(path=path, clip={'x': 0, 'y': i * 1000 * s - pg.evaluate('window.scrollY'), 'width': VW, 'height': 500})
+    return pg.screenshot(path=path, clip={'x': 0, 'y': i * 1000 * s - pg.evaluate('window.scrollY'), 'width': VW, 'height': 500})
 
 
 def one_round(args):
     """一个浏览器里依次试几个位置，它们各在不同的屏，互不影响。"""
-    svg, spots, wait, tmp, r = args
+    svg, spots, wait, out = args
     bad = []
     with sync_playwright() as p:
         br, pg = open_page(p, svg)
         for tags, x, y in spots:
             left = set(tags)
             for k in range(len(tags)):
-                a, b = (os.path.join(tmp, f'{r:02d}_{tags[0]}_{k}{v}.png') for v in 'ab')
-                shot(pg, y, a)
+                a = shot(pg, y)
                 t, had = pg.evaluate(NOW), pg.evaluate('hits.length')
                 tap(pg, x, y)
                 pg.wait_for_timeout(int(wait * 1000))
                 hit = pg.evaluate(f'hits.slice({had})[0]')
                 ran = pg.evaluate(RAN, t)
-                shot(pg, y, b)
-                d = ImageChops.difference(Image.open(a).convert('L'), Image.open(b).convert('L')).point(lambda v: 255 if v > 40 else 0)
+                b = shot(pg, y)
+                d = ImageChops.difference(*(Image.open(io.BytesIO(v)).convert('L') for v in (a, b))).point(lambda v: 255 if v > 40 else 0)
+                why = ''
                 if hit not in left:
-                    bad.append(f'{tags[0]} 第 {k + 1} 下点到了 {hit or "空白处"}')
+                    why = f'{tags[0]} 第 {k + 1} 下点到了 {hit or "空白处"}'
                 elif not ran:
-                    bad.append(f'{hit} 点中了，没有动画启动')
+                    why = f'{hit} 点中了，没有动画启动'
                 elif d.histogram()[255] < 300:
-                    bad.append(f'{hit} 点中了，画面没变化')
+                    why = f'{hit} 点中了，画面没变化'
+                if why:
+                    bad.append(why)
+                    os.makedirs(out, exist_ok=True)
+                    for v, png in (('before', a), ('after', b)):
+                        with open(os.path.join(out, f'{tags[0]}_{k + 1}_{v}.png'), 'wb') as f:
+                            f.write(png)
                 left.discard(hit)
         br.close()
     return bad
@@ -91,11 +100,11 @@ def main():
     ap.add_argument('-o', '--out', default='tapcheck')
     a = ap.parse_args()
     svg = load_svg(a.svg)
-    os.makedirs(a.out, exist_ok=True)
     with sync_playwright() as p:
         br, pg = open_page(p, svg)
         bs = pg.evaluate(SPOTS)
         if a.play:
+            os.makedirs(a.out, exist_ok=True)
             where = {t: (x, y) for t, x, y in bs}
             for i, t in enumerate(a.play.split(',')):
                 x, y = where[t]
@@ -118,7 +127,7 @@ def main():
             rounds.append([])
         rounds[r].append(s)
     with ThreadPoolExecutor(4) as ex:
-        bad = [t for v in ex.map(one_round, [(svg, s, a.wait, a.out, r) for r, s in enumerate(rounds)]) for t in v]
+        bad = [t for v in ex.map(one_round, [(svg, s, a.wait, a.out) for s in rounds]) for t in v]
     total = sum(len(s[0]) for s in spots.values())
     print(f'{total} 个热区，' + ('全部点得到、有反应' if not bad else f'{len(bad)} 处有问题'))
     for t in bad:

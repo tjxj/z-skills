@@ -150,4 +150,4 @@ python3 "$SK/scripts/tapcheck.py" person.svg --play cover,age-3,fork0-0 -o taps 
 python3 "$SK/scripts/check.py" person.svg                       # 每种点法的结果都量一遍压字
 ```
 
-`tapcheck.py` 报的问题要一个个改完。改完再看一次「全点过」的总览图。
+`tapcheck.py` 报的问题要一个个改完，点之前、点之后的截图在 `-o` 目录里。改完再看一次「全点过」的总览图。

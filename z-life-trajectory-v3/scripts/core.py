@@ -402,6 +402,7 @@ class Ctx:
         self.T, self.m, self.line = theme, meter, line
         self.buf, self.warns = [], []
         self.over, self.goal = [], None      # over 画在所有屏的上面，goal 是终点那张车票的坐标
+        self.ta = '他'                       # 引擎自带句子里的人称
         self.measuring = self.dark = False
         self.screen = self.y0 = 0
         self.ph = line['phases'][0] if line.get('phases') else {}
@@ -572,7 +573,10 @@ def phase_at(line, at):
 
 
 def phase_by(line, pid):
-    return next(p for p in line['phases'] if p['id'] == pid)
+    for p in line['phases']:
+        if p['id'] == pid:
+            return p
+    raise SystemExit(f'没有这个阶段 id：{pid}（line.phases 里有：{"、".join(p["id"] for p in line["phases"])}）')
 
 
 def years_between(a, b):

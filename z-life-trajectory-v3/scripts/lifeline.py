@@ -8,11 +8,13 @@
     python3 lifeline.py icons icons.svg                       # 看看有哪些会动的小图标
 """
 import argparse
+import contextlib
 import importlib.util
 import json
 import os
 import re
 import sys
+import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -171,13 +173,25 @@ def draw(c, y0, scr, reg, custom):
     return fill
 
 
+@contextlib.contextmanager
+def checking(where):
+    """漏写必填字段时，说清楚是哪一屏、哪个字段、哪行代码要用。"""
+    try:
+        yield
+    except KeyError as e:
+        f = traceback.extract_tb(e.__traceback__)[-1]
+        raise SystemExit(f'{where}缺字段 {e}（{os.path.basename(f.filename)}:{f.lineno} 要用）') from None
+
+
 def build(spec, base_dir='.', font=None, video=None):
     """返回 dict(svg, errs, warns, screens)。screens 里是每屏的汉字数和故事时长。
 
     video = dict(begin=[每屏开演的秒数], lead=开演后先静止多久, hold=[每屏停留]) 时，
     长动画会等镜头到了再从头演，停留期间不会重播。
     """
-    spec = prepare(json.loads(json.dumps(spec)))
+    raw = json.dumps(spec, ensure_ascii=False)
+    with checking('spec '):
+        spec = prepare(json.loads(raw))
     T = dict(THEMES[spec.get('theme', 'terra')])
     T.update(spec.get('colors', {}))
     line = spec['line']
@@ -187,7 +201,9 @@ def build(spec, base_dir='.', font=None, video=None):
     bl, custom = load_plugins(spec, base_dir)
     reg = {**B.BLOCKS, **P.BLOCKS, **bl}
     ns = 1 + len(spec['screens'])
-    c.goal = P.goal(spec)
+    c.goal, c.ta = P.goal(spec), spec.get('pronoun', '他')
+    if 'pronoun' not in spec and raw.count('她') > raw.count('他') - raw.count('其他'):
+        c.warns.append('正文里「她」比「他」多：人物是女性，顶层加 "pronoun": "她"；是男性，写 "pronoun": "他" 就不再提醒')
     out, info, plain = [], [], 0
     for i in range(ns):
         c.screen, c.y0, c.story_end = i, i * SH, 0.0
@@ -197,13 +213,15 @@ def build(spec, base_dir='.', font=None, video=None):
         if i == 0:
             c.dark, c.ph = False, line['phases'][0]
             out += ground(T, 0, SH, False)
-            P.cover(c, 0, spec)
+            with checking('封面 cover '):
+                P.cover(c, 0, spec)
         else:
             scr = spec['screens'][i - 1]
             c.dark, c.ph = bool(scr.get('dark')), scr['_ph']
             if scr['type'] not in ('chapter', 'fork'):
                 out += ground(T, i * SH, SH, c.dark)
-            draw(c, i * SH, scr, reg, custom)
+            with checking(f'屏 {i:02d}（{scr["type"]}）'):
+                draw(c, i * SH, scr, reg, custom)
             kinds = {b['type'] for b in scr.get('blocks', [])}
             plain = plain + 1 if scr['type'] == 'station' and kinds <= B.PLAIN else 0
             if plain == 2:

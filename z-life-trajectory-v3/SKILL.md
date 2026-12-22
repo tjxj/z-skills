@@ -53,6 +53,8 @@ description: 人生轨迹长图第三版（互动版）——把一位人物的�
 - `examples/jensen-huang.json`：还在路上的人（`ongoing: true`，沿线跑列车）
 - `examples/buffett.json`：已经离世的人（`ongoing: false`，沿线滚雪球，有两屏安静的告别）
 
+引擎自带的句子（「他选的」「他 18 岁」这些）默认用「他」，人物是女性就在顶层写 `"pronoun": "她"`。
+
 ### 5. 给这个人画能点的插画
 
 每位人物写 8~12 个插画块，其中 5~8 个能点，放在 spec 同目录的 .py 里，用 `plugins` 加载。静态部分读 `references/custom-blocks.md`，点击部分读 `references/play.md`，参考 `examples/jensen_art.py`、`examples/buffett_art.py`。
