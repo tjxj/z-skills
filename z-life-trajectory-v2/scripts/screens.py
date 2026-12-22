@@ -358,7 +358,7 @@ def cover(c, y0, spec, tl):
     tp = [(0, 0.0)]
     for i in range(k - 1):
         tp += [(dep[i], cum[i]), (arr[i + 1], cum[i + 1], EASE)]
-    c.add(ball(c, tl, full, tp) if d.get('vehicle') == 'ball' else train(c, tl, full, tp))
+    c.add(ball(c, tl, full, tp) if d.get('vehicle', line.get('marker')) == 'ball' else train(c, tl, full, tp))
 
     # —— 起点和报站
     spine(c, Y(926), Y(1000), line['phases'][0]['color'])

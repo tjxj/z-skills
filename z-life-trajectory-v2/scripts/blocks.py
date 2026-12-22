@@ -327,7 +327,7 @@ def blk_bars(c, top, b):
     base = y + 34 + H
     cw = (RX - TX) / len(its)
     bw = min(cw * 0.62, 92)
-    mx = max(it['value'] for it in its)
+    mx = max(it['value'] for it in its) or 1
     for i, it in enumerate(its):
         x = TX + cw * (i + 0.5)
         h = max(4, H * it['value'] / mx)
@@ -353,7 +353,7 @@ def blk_hbars(c, top, b):
     if b.get('title'):
         c.add(c.text(TX, y + 28, b['title'], 28, c.fg, 800))
         y += 46
-    mx = b.get('max') or max(it['value'] for it in its)
+    mx = b.get('max') or max(it['value'] for it in its) or 1
     bh = b.get('bar', 46)
     tws = max(c.tw(it['text'], 34, 900) for it in its) + 16
     W1 = RX - TX - tws
@@ -421,7 +421,9 @@ def blk_curve(c, top, b):
     xs, ys = [p[0] for p in ps], [p[1] for p in ps]
     f = (lambda v: math.log10(v)) if b.get('log') else (lambda v: v)
     lo, hi = f(b.get('min', min(ys))), f(b.get('max', max(ys)))
-    X = lambda v: TX + 24 + (RX - TX - 48) * (v - min(xs)) / (max(xs) - min(xs))  # noqa: E731
+    if hi == lo:                                   # 数值没变过：画成居中的一条横线
+        lo, hi = lo - 0.5, hi + 0.5
+    X = lambda v: TX + 24 + (RX - TX - 48) * (v - min(xs)) / ((max(xs) - min(xs)) or 1)  # noqa: E731
     Yv = lambda v: y + H - 24 - (H - 60) * (f(v) - lo) / (hi - lo)  # noqa: E731
     c.add(rect(TX, y, RX - TX, H, c.card_fill, 16, stroke=c.card_stroke, sw=2))
     pts = [(X(a), Yv(v)) for a, v in ps]

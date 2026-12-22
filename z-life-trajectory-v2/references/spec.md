@@ -76,6 +76,7 @@
 | `name` / `subtitle` | 大字人名和下面一行 |
 | `count` | 右上角滚动的年数 `{kicker, from, to, unit}`，跟着车一起涨 |
 | `route` | 走过的地方，数组 |
+| `vehicle` | 默认跟着 `line.marker` 走；只想改封面时写 `train` 或 `ball` |
 | `next` / `next_label` | 屏底灯牌，默认「起点站　××线」 |
 
 ## 内容屏 `screens[]`
